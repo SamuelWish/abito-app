@@ -1,38 +1,21 @@
-import { Header } from "../components/Header/Header";
+import { useOutletContext } from "react-router-dom";
 import { Card } from "../components/Card/Card";
-import { cardArray } from "../constants";
 
 export const Home = () => {
-  return (
-    <>
-      <Header />
-      <main>
-        <section className="search">
-          <div className="container">
-            <div className="search-box">
-              <input type="text" />
-              <button className="btn btn-primary search-btn">
-                <img
-                  src="/image/search.svg"
-                  alt="search"
-                  className="search-btn__icon"
-                />
-                <span className="search-btn__text">Найти</span>
-              </button>
-            </div>
-          </div>
-        </section>
+const {products} = useOutletContext()
 
-        <section className="content">
+  return (
+    <section className="content">
           <div className="container">
             <div className="content-box">
               <div className="content-main">
                 <h2 className="content-main__title">Рекомендации для вас</h2>
 
                 <div className="content-main__list">
-                  {cardArray.map((card) => (
+                  {products.map((card) => (
                     <Card 
                     key={card.id}
+                    id={card.id}
                     title={card.title}
                     price={card.price}
                     address={card.address}
@@ -106,7 +89,5 @@ export const Home = () => {
             </div>
           </div>
         </section>
-      </main>
-    </>
   );
 };
